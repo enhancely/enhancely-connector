@@ -1,7 +1,7 @@
 mock_provider "aws" {
   mock_data "aws_region" {
     defaults = {
-      name = "us-east-1"
+      region = "us-east-1"
     }
   }
 
@@ -39,6 +39,14 @@ run "origin_request_pair" {
       strcontains(data.archive_file.origin_request_pair.output_path, "123456789012")
     )
     error_message = "The pair must use the correct handlers in one shared, account-scoped artifact."
+  }
+
+  assert {
+    condition = (
+      aws_lambda_function.injector.runtime == "nodejs24.x" &&
+      aws_lambda_function.companion.runtime == "nodejs24.x"
+    )
+    error_message = "Both functions must run on nodejs24.x. AWS deprecates nodejs22.x on 2027-05-30."
   }
 
   assert {

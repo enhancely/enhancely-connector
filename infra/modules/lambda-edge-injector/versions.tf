@@ -4,8 +4,8 @@ terraform {
   required_providers {
     aws = {
       source = "hashicorp/aws"
-      # nodejs22.x entered the provider's Lambda runtime validation in 5.77.
-      version = ">= 5.77, < 7.0"
+      # nodejs24.x entered the provider's Lambda runtime validation in 6.21.
+      version = ">= 6.21, < 7.0"
     }
     archive = {
       source  = "hashicorp/archive"
