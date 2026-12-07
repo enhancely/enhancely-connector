@@ -27,6 +27,17 @@ for (const relativePath of bundles) {
     ['handler'],
     `${relativePath} must export only the Lambda handler`
   );
+
+  // The nodejs24.x runtime no longer supports callback handlers
+  // (event, context, callback). Keep every entrypoint an async function that
+  // never takes the callback parameter.
+  const { handler } = compiled.exports;
+  assert.equal(
+    handler.constructor.name,
+    'AsyncFunction',
+    `${relativePath} handler must be an async function`
+  );
+  assert.ok(handler.length < 3, `${relativePath} handler must not take a callback parameter`);
 }
 
-console.log('Lambda bundle exports verified: handler only');
+console.log('Lambda bundle exports verified: one async handler without callback');

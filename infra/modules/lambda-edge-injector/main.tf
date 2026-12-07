@@ -160,7 +160,7 @@ resource "aws_lambda_function" "injector" {
   filename         = data.archive_file.origin_request_pair.output_path
   source_code_hash = data.archive_file.origin_request_pair.output_base64sha256
   handler          = "index.handler"
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   role             = aws_iam_role.edge.arn
   memory_size      = var.memory_size
   timeout          = local.lambda_timeout_seconds
@@ -173,7 +173,7 @@ resource "aws_lambda_function" "injector" {
 
   lifecycle {
     precondition {
-      condition     = data.aws_region.current.name == "us-east-1"
+      condition     = data.aws_region.current.region == "us-east-1"
       error_message = "Lambda@Edge functions must be created in us-east-1 — pass an us-east-1 aliased provider to this module (providers = { aws = aws.us_east_1 })."
     }
 
@@ -198,7 +198,7 @@ resource "aws_lambda_function" "companion" {
   filename         = data.archive_file.origin_request_pair.output_path
   source_code_hash = data.archive_file.origin_request_pair.output_base64sha256
   handler          = "companion.handler"
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   role             = aws_iam_role.edge.arn
   memory_size      = var.memory_size
   timeout          = local.lambda_timeout_seconds
@@ -209,7 +209,7 @@ resource "aws_lambda_function" "companion" {
 
   lifecycle {
     precondition {
-      condition     = data.aws_region.current.name == "us-east-1"
+      condition     = data.aws_region.current.region == "us-east-1"
       error_message = "Lambda@Edge functions must be created in us-east-1 — pass an us-east-1 aliased provider to this module (providers = { aws = aws.us_east_1 })."
     }
   }

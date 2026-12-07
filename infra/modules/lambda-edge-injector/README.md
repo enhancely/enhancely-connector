@@ -175,9 +175,9 @@ could replay one visitor's `Set-Cookie` to another visitor.
 
 ## Requirements and trade-offs
 
-- AWS provider `>= 5.77, < 7.0`. Provider 6 currently emits a deprecation warning for
-  the region attribute retained for 5.77 compatibility; validation and tests
-  support both major versions.
+- AWS provider `>= 6.21, < 7.0`. Both functions run on `nodejs24.x`, which the
+  provider accepts from 6.21 on. Callers still on provider 5.x must upgrade to
+  6.x before taking this module version.
 - Pass an `us-east-1` provider; the module enforces this at plan/apply time.
 - The distribution's origin request policy should forward the viewer `Host`
   header. Origins that cannot receive it, such as S3 website endpoints, can use
